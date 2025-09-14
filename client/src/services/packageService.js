@@ -1,0 +1,12 @@
+import axios from 'axios';
+const API_URL = 'http://localhost:5000/api/packages';
+
+export const getPackages = async () => {
+    const res = await axios.get(API_URL);
+    return res.data;
+};
+
+export const createPackage = async (formData) => {
+    const res = await axios.post(API_URL, formData, { headers: { 'Content-Type': 'multipart/form-data' } });
+    return res.data;
+};
